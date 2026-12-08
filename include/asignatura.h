@@ -11,10 +11,14 @@ class Asignatura {
         string nombre;
     
     public:
+
+        // Constructor por parámetros
         Asignatura(const string& nombre);
 
+        // Consultor Nombre
         string getNombre() const;
 
+        // Método para mostrar la información de la asignatura
         void mostrar() const;
 };
 

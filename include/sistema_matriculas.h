@@ -2,7 +2,15 @@
 
 #ifndef SISTEMA_MATRICULAS_H
 #define SISTEMA_MATRICULAS_H
+
 #include "estudiante.h"
+#include "asignatura.h"
+
+#include <map>
+#include <set>
+#include <string>
+
+using namespace std;
 
 /* =========================
  Sistema de Matrículas
