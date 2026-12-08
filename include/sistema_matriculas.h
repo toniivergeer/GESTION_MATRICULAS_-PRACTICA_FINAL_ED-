@@ -43,6 +43,31 @@ class SistemaMatriculas {
         void listarAsignaturas() const;
 
         void estudiantesPorAsignatura(const string& asignatura) const;
+
+        /*
+        getEstudiante()
+        getAsignatura()
+        getEstudiantesPorAsignatura()
+        getAsignaturasPorEstudiante()
+        existeEstudiante()
+        existeAsignatura()
+        AniadirEstudiante()
+        AniadirAsignatura()
+        borrarEstudiante()
+        borrarAsignatura()
+        modificarEstudiante()
+        modificarAsignatura()
+        numeroDeEstudiantes()
+        numeroDeAsignaturas()
+        listarEstudiantesOrdenados()
+        listarAsignaturasOrdenadas()
+    
+
+        operador menor (<) para Estudiante y Asignatura
+        sobrecarga del operador de inserción (<<) para Estudiante y Asignatura
+
+        */
+        
 };
 
 #endif
