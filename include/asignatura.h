@@ -12,11 +12,25 @@ class Asignatura {
     
     public:
 
-        // Constructor por parámetros
+        /**
+         * @brief Constructor por parámetros de la clase Asignatura.
+         * @param nombre El nombre de la asignatura.
+         * @post Se crea un objeto Asignatura con el nombre proporcionado.
+         */
         Asignatura(const string& nombre);
 
-        // Consultor Nombre
+        /**
+         * @brief Devuelve el nombre de la asignatura.
+         * @return Nombre de la asignatura.
+         */
         string getNombre() const;
+
+        /**
+         * @brief Sobrecarga del operador de comparación menor que (<) para la clase Asignatura.
+         * @param otro Asignatura a comparar con this.
+         * @return true si el nombre de this es menor que el nombre de \a otro, false en caso contrario.
+         */
+        bool operator<(const Asignatura& otro) const;
 
 };
 

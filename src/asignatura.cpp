@@ -6,19 +6,17 @@
 
 using namespace std;
 
-class Asignatura {
-    private:
-        string nombre;
-    
-    public:
-        // Constructor por parámetros
-        Asignatura::Asignatura(const string& nombre): nombre(nombre) {}
 
-        // Consultor Nombre
-        string Asignatura::getNombre() const{
-            return nombre;
-        }
+Asignatura::Asignatura(const string& nombre): nombre(nombre) {}
 
-};
+
+
+string Asignatura::getNombre() const{
+    return nombre;
+}
+
+bool Asignatura::operator<(const Asignatura& otro) const {
+    return this->getNombre() < otro.getNombre();
+}
 
 

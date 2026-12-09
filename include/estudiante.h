@@ -54,6 +54,20 @@ class Estudiante {
          */
         friend ostream& operator<<(ostream& os, const Estudiante& estudiante);
 
+        /**
+         * @brief Sobrecarga del operador de comparación menor que (<) para la clase Estudiante.
+         * @param otro Estudiante a comparar con this.
+         * @return true si el ID de this es menor que el ID de \a otro, false en caso contrario.
+         */
+        bool operator<(const Estudiante& otro) const; 
+
+        /**
+         * @brief Sobrecarga del operador de asignación para la clase Estudiante.
+         * @param otro Estudiante a asignar a this.
+         * @return Referencia al objeto Estudiante asignado.
+         */
+        Estudiante& operator=(const Estudiante& otro);
+
 };
 
 #endif
