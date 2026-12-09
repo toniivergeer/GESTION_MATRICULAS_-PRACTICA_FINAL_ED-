@@ -18,24 +18,42 @@ class Estudiante {
     
     public:
         
-        // Constructor por parámetros
+        /**
+         * @brief Constructor por parámetros de la clase Estudiante.
+         * @param id El ID del estudiante.
+         * @param nombre El nombre del estudiante.
+         * @post Se crea un objeto Estudiante con el ID y nombre proporcionados.
+         */
         Estudiante(int id, const string& nombre);
 
-        // Constructor de copia
+        /**
+         * @brief Constructor de copia de la clase Estudiante.
+         * @param otro El objeto Estudiante a copiar.
+         * @post Se crea un nuevo objeto Estudiante con los mismos valores que \a otro.
+         */
         Estudiante(const Estudiante& otro);
 
-        // Consultores
+        /**
+         * @brief Devuelve el ID del estudiante.
+         * @return ID del estudiante.
+         */
         int getId() const;
-    
+
+        /**
+         * @brief Devuelve el nombre del estudiante.
+         * @return Nombre del estudiante.
+         */
         string getNombre() const;
 
+        /**
+         * @brief Sobrecarga del operador de salida.
+         * @param os El flujo de salida.
+         * @param estudiante El objeto Estudiante a mostrar.
+         * @post Se mostrará en la salida la información del estudiante.
+         * @return El flujo de salida con la información del estudiante.
+         */
         friend ostream& operator<<(ostream& os, const Estudiante& estudiante);
 
-        // Método para mostrar la información del estudiante
-        void mostrar() const;
-
 };
-
-
 
 #endif
