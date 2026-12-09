@@ -12,20 +12,6 @@ using namespace std;
  ========================= */
 
 
-void SistemaMatriculas::altaEstudiante(int id, const string& nombre);
-        
-void SistemaMatriculas::bajaEstudiante(int id);
-
-/* ----- Gestión de asignaturas ----- */
-void SistemaMatriculas::crearAsignatura(const string& nombre);
-
-void SistemaMatriculas::eliminarAsignatura(const string& nombre);
-
-/* ----- Matrículas ----- */
-void SistemaMatriculas::matricular(int id, const string& asignatura);
-
-void SistemaMatriculas::desmatricular(int id, const string& asignatura);
-
 /* ----- Consultas ----- */
 
 Estudiante SistemaMatriculas::getEstudiante(int id) const{
@@ -61,11 +47,11 @@ bool existeMatricula(int id, const string& asignatura) const{
     return false;
 }
 
-void SistemaMatriculas::aniadirEstudiante(int id, const string& nombre){
+void SistemaMatriculas::altaEstudiante(int id, const string& nombre){
     estudiantes.insert({id, Estudiante(id, nombre)});
 }
 
-void SistemaMatriculas::aniadirAsignatura(const string& nombre){
+void SistemaMatriculas::crearAsignatura(const string& nombre){
     asignaturas.insert(nombre);
     matriculas.insert({nombre, set<int>()}); // Creamos una entrada para esa asignatura en matrículas, con un set de IDs vacío.
 }
@@ -83,7 +69,7 @@ void SistemaMatriculas::desmatricularEstudiante(int id, const string& asignatura
     }
 }
 
-void SistemaMatriculas::borrarEstudiante(int id){
+void SistemaMatriculas::bajaEstudiante(int id){
     
     if(existeEstudiante(id)){
 
@@ -96,7 +82,7 @@ void SistemaMatriculas::borrarEstudiante(int id){
     
 }
 
-void SistemaMatriculas::borrarAsignatura(const string& nombre){
+void SistemaMatriculas::eliminarAsignatura(const string& nombre){
     
     if(existeAsignatura(nombre)){
         // Eliminamos todas las matrículas de esa asignatura y luego eliminamos la asignatura del sistema

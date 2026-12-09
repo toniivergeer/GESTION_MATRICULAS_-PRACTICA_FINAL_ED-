@@ -25,20 +25,6 @@ class SistemaMatriculas {
         set<string> asignaturas; // Asignaturas únicas
         map<string, set<int>> matriculas; // Asignatura -> IDs estudiantes
     public:
-        /* ----- Gestión de estudiantes ----- */
-        void altaEstudiante(int id, const string& nombre);
-        
-        void bajaEstudiante(int id);
-
-        /* ----- Gestión de asignaturas ----- */
-        void crearAsignatura(const string& nombre);
-
-        void eliminarAsignatura(const string& nombre);
-
-        /* ----- Matrículas ----- */
-        void matricular(int id, const string& asignatura);
-
-        void desmatricular(int id, const string& asignatura);
 
         /* ----- Consultas ----- */
 
@@ -97,13 +83,13 @@ class SistemaMatriculas {
          * @param id El ID del estudiante a añadir.
          * @param nombre El nombre del estudiante.
          */
-        void aniadirEstudiante(int id, const string& nombre);
+        void altaEstudiante(int id, const string& nombre);
 
         /**
          * @brief Añade una nueva asignatura al sistema.
          * @param nombre El nombre de la asignatura a añadir.
          */
-        void aniadirAsignatura(const string& nombre);
+        void crearAsignatura(const string& nombre);
     
         /**
          * @brief Matricula un estudiante en una asignatura.
@@ -123,13 +109,13 @@ class SistemaMatriculas {
          * @brief Borra un estudiante del sistema, junto con todas sus matrículas.
          * @param id El ID del estudiante a borrar.
          */
-        void borrarEstudiante(int id);
+        void bajaEstudiante(int id);
 
         /**
          * @brief Borra una asignatura del sistema, junto con todas las matrículas asociadas.
          * @param nombre El nombre de la asignatura a borrar.
          */
-        void borrarAsignatura(const string& nombre);
+        void eliminarAsignatura(const string& nombre);
 
         /**
          * @brief Borra todas las matrículas de un estudiante específico.
