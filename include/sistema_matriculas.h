@@ -159,22 +159,25 @@ class SistemaMatriculas {
 
         /**
          * @brief Lista todos los estudiantes en el sistema.
+         * @param os El flujo de salida donde se mostrará la información de los estudiantes.
          * @post Se mostrará en la salida la información de todos los estudiantes.
          */
-        void listarEstudiantes() const;
+        void listarEstudiantes(ostream& os) const;
 
         /**
          * @brief Lista todas las asignaturas en el sistema.
+         * @param os El flujo de salida donde se mostrará la información de las asignaturas.
          * @post Se mostrará en la salida la información de todas las asignaturas.
          */
-        void listarAsignaturas() const;
+        void listarAsignaturas(ostream& os) const;
 
         /**
          * @brief Lista todos los estudiantes matriculados en una asignatura específica.
          * @param asignatura El nombre de la asignatura.
+         * @param os El flujo de salida donde se mostrará la información de los estudiantes.
          * @post Se mostrará en la salida la información de todos los estudiantes matriculados en \a asignatura.
          */
-        void listarEstudiantesPorAsignatura(const string& asignatura) const;
+        void listarEstudiantesPorAsignatura(const string& asignatura, ostream& os) const;
 
         
 };

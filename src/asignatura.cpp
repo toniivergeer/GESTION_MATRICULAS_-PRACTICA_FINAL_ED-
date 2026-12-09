@@ -19,16 +19,6 @@ class Asignatura {
             return nombre;
         }
 
-        ostream& operator<<(ostream& os, const Asignatura& asignatura) {
-            os << "Asignatura - Nombre: " << asignatura.getNombre();
-            return os;
-        }
-
-        // Método para mostrar la información de la asignatura
-        void Asignatura::mostrar() const{
-            cout << *this << endl;
-        }
 };
 
 
-#endif

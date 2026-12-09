@@ -18,10 +18,6 @@ class Asignatura {
         // Consultor Nombre
         string getNombre() const;
 
-        friend ostream& operator<<(ostream& os, const Asignatura& asignatura);
-
-        // Método para mostrar la información de la asignatura
-        void mostrar() const;
 };
 
 
