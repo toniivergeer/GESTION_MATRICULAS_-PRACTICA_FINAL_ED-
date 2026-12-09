@@ -29,9 +29,13 @@ class Estudiante {
     
         string getNombre() const;
 
+        friend ostream& operator<<(ostream& os, const Estudiante& estudiante);
+
         // Método para mostrar la información del estudiante
         void mostrar() const;
 
 };
+
+
 
 #endif

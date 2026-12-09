@@ -38,6 +38,35 @@ class SistemaMatriculas {
         void desmatricular(int id, const string& asignatura);
 
         /* ----- Consultas ----- */
+
+        Estudiante getEstudiante(int id) const;
+
+        Asignatura getAsignatura(const string& nombre) const;
+
+        set<Estudiante> getEstudiantesPorAsignatura(const string& asignatura) const;
+
+        set<Asignatura> getAsignaturasPorEstudiante(int id) const;
+
+        bool existeEstudiante(int id) const;
+
+        bool existeAsignatura(const string& nombre) const;
+
+        void aniadirEstudiante(int id, const string& nombre);
+
+        void aniadirAsignatura(const string& nombre);
+
+        void borrarEstudiante(int id);
+
+        void borrarAsignatura(const string& nombre);
+
+        void modificarEstudiante(int id, const string& nuevoNombre);
+
+        void modificarAsignatura(const string& nombre, const string& nuevoNombre);
+
+        int numeroDeEstudiantes() const;
+
+        int numeroDeAsignaturas() const;
+
         void listarEstudiantes() const;
 
         void listarAsignaturas() const;
@@ -59,8 +88,6 @@ class SistemaMatriculas {
         modificarAsignatura()
         numeroDeEstudiantes()
         numeroDeAsignaturas()
-        listarEstudiantesOrdenados()
-        listarAsignaturasOrdenadas()
     
 
         operador menor (<) para Estudiante y Asignatura

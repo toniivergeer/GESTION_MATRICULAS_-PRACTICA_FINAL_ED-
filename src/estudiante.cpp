@@ -19,6 +19,11 @@ string Estudiante::getNombre() const {
     return nombre;
 }
 
+ostream& operator<<(ostream& os, const Estudiante& estudiante) {
+    os << "Estudiante - ID: " << estudiante.getId() << ", Nombre: " << estudiante.getNombre();
+    return os;
+}
+
 void Estudiante::mostrar() const {
-    cout << "Estudiante - ID: " << id << ", Nombre: " << nombre << endl;
+    cout << *this << endl;
 }
