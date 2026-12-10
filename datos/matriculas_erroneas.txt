@@ -1,0 +1,4 @@
+# id;asignatura  -> cada linea debe lanzar invalid_argument
+99;ED
+1;INEXISTENTE
+99;INEXISTENTE

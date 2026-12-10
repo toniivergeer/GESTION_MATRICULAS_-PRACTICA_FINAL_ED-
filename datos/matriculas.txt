@@ -1,0 +1,39 @@
+# id;asignatura  (el orden importa: decide quien entra y quien va a la lista de espera)
+# ED (3 plazas): entran 1,2,3 -> esperan 4,5 (en ese orden)
+1;ED
+2;ED
+3;ED
+4;ED
+5;ED
+# SO (2 plazas): entran 1,6 -> espera 7
+1;SO
+6;SO
+7;SO
+# MACRO (1 plaza): entra 8 -> esperan 9,10
+8;MACRO
+9;MACRO
+10;MACRO
+# FP y MARKETING ilimitadas: nadie espera
+1;FP
+2;FP
+3;FP
+4;FP
+11;FP
+12;MARKETING
+13;MARKETING
+14;MARKETING
+# CALCULO (4 plazas): se llena justo, sin espera
+1;CALCULO
+2;CALCULO
+15;CALCULO
+16;CALCULO
+# EC (2 plazas): 2 dentro, 1 en espera
+5;EC
+6;EC
+7;EC
+# ALGEBRA (3 plazas): solo 2 matriculados
+11;ALGEBRA
+12;ALGEBRA
+# Repetidas (deben dar YA_MATRICULADO o YA_EN_ESPERA)
+1;ED
+4;ED

@@ -1,3 +1,10 @@
+/**
+ * @file asignatura.cpp
+ * @brief Implementación de la clase Asignatura.
+ * 
+ * @author Fernando Molina Ríos, Jose Luis Martín García, Toni Verger Vallespir
+ * @date 10/12/2026
+ */
 
 #include "asignatura.h"
 

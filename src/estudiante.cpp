@@ -1,3 +1,10 @@
+/**
+ * @file estudiante.cpp
+ * @brief Implementación de la clase Estudiante.
+ * 
+ * @author Fernando Molina Ríos, Jose Luis Martín García, Toni Verger Vallespir
+ * @date 10/12/2026
+ */
 
 #include "estudiante.h"
 #include <iostream>

@@ -1,3 +1,11 @@
+/**
+ * @file gestor_cupos.cpp
+ * @brief Implementación de la clase GestorCupos.
+ * 
+ * @author Fernando Molina Ríos, Jose Luis Martín García, Toni Verger Vallespir
+ * @date 10/12/2026
+ */
+
 #include "gestor_cupos.h"
 
 #include <algorithm>

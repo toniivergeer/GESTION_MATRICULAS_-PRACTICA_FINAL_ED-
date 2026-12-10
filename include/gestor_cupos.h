@@ -1,3 +1,10 @@
+/**
+ * @file gestor_cupos.h
+ * @brief Declaración de la clase GestorCupos.
+ * 
+ * @author Fernando Molina Ríos, Jose Luis Martín García, Toni Verger Vallespir
+ * @date 10/12/2026
+ */
 
 #ifndef GESTOR_CUPOS_H
 #define GESTOR_CUPOS_H
@@ -19,7 +26,10 @@ struct InfoCupo {
     InfoCupo(int p = -1) : plazas(p), ocupadas(0) {}
 };
 
-
+/**
+ * @class ResultadoOcupar.
+ * @brief Gestiona el estado de la ocupación.
+ */
 enum class ResultadoOcupar {
     MATRICULADO,
     EN_ESPERA,
@@ -27,7 +37,10 @@ enum class ResultadoOcupar {
 };
 
 
-
+/**
+ * @class GestorCupos.
+ * @brief Declaración de las estructuras y la clase GestorCupos.
+ */
 class GestorCupos {
     private:
         unordered_map<string, InfoCupo> cupos; 

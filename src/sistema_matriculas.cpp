@@ -1,3 +1,10 @@
+/**
+ * @file sistema_matriculas.cpp
+ * @brief Implementación de la clase SistemaMatriculas.
+ * 
+ * @author Fernando Molina Ríos, Jose Luis Martín García, Toni Verger Vallespir
+ * @date 10/12/2026
+ */
 
 #include "sistema_matriculas.h"
 

@@ -1,3 +1,10 @@
+/**
+ * @file asignatura.h
+ * @brief Declaración de la clase Asignatura.
+ * 
+ * @author Fernando Molina Ríos, Jose Luis Martín García, Toni Verger Vallespir
+ * @date 10/12/2026
+ */
 
 #ifndef ASIGNATURA_H
 #define ASIGNATURA_H
@@ -6,6 +13,10 @@
 
 using namespace std;
 
+/**
+ * @class Asignatura
+ * @brief Representa una asignatura universitaria.
+ */
 class Asignatura {
     private:
         string nombre;

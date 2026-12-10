@@ -1,4 +1,10 @@
-
+/**
+ * @file estudiante.h
+ * @brief Declaración de la clase Estudiante.
+ * 
+ * @author Fernando Molina Ríos, Jose Luis Martín García, Toni Verger Vallespir
+ * @date 10/12/2026
+ */
 
 #ifndef ESTUDIANTE_H
 #define ESTUDIANTE_H
@@ -8,9 +14,10 @@
 
 using namespace std;
 
-/* =========================
- Clase Estudiante
- ========================= */
+/**
+ * @class Estudiante
+ * @brief Representa un estudiante de la universidad.
+ */
 class Estudiante {
     private:
         int id;

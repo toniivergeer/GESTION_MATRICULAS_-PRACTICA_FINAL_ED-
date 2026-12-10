@@ -1,0 +1,9 @@
+# nombre;plazas   (-1 = plazas ilimitadas)
+ED;3
+SO;2
+EC;2
+FP;-1
+CALCULO;4
+MACRO;1
+MARKETING;-1
+ALGEBRA;3

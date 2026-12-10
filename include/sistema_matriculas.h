@@ -1,4 +1,10 @@
-
+/**
+ * @file sistema_matriculas.h
+ * @brief Declaración de la clase SistemaMatriculas.
+ * 
+ * @author Fernando Molina Ríos, Jose Luis Martín García, Toni Verger Vallespir
+ * @date 10/12/2026
+ */
 
 #ifndef SISTEMA_MATRICULAS_H
 #define SISTEMA_MATRICULAS_H
@@ -14,6 +20,7 @@
 using namespace std;
 
 /**
+ * @class ResultadoMatricula
  * @brief Resultado de intentar matricular a un estudiante en una asignatura.
  */
 enum class ResultadoMatricula{
@@ -22,10 +29,11 @@ enum class ResultadoMatricula{
     EN_ESPERA,          // La asignatura está llena (el estudiante pasa a la lista de espera).
     YA_EN_ESPERA        // El estudiante ya estaba en la lista de espera.
 };
-/* =========================
- Sistema de Matrículas
- ========================= */
 
+/**
+ * @class SistemaMatriculas.
+ * @brief Representa el Sistema de Matriculas de una universidad.
+ */
 class SistemaMatriculas {
     private:
         // Estos atributos almacenan la información de los estudiantes, asignaturas y matrículas.
