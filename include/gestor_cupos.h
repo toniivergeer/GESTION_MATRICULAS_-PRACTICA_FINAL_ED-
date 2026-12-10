@@ -49,6 +49,54 @@ class GestorCupos {
          */
         const InfoCupo& obtener(const string& asignatura) const;
 
+                /**
+         * @brief Busca un estudiante en la lista de espera y devuelve su iterador.
+         * @param id ID del estudiante.
+         * @param info Información del cupo de la asignatura.
+         * @return Iterador al estudiante si se encuentra, o al final de la lista si no está.
+         */
+        list<int>::iterator buscarEnEspera(int id, InfoCupo& info);
+
+        /**
+         * @brief Versión constante de buscarEnEspera().
+         * @param id Identificador del estudiante.
+         * @param info Información constante del cupo de la asignatura.
+         * @return Iterador constante al estudiante si se encuentra, o al final de la lista si no está.
+         */
+        list<int>::const_iterator buscarEnEspera(int id, const InfoCupo& info) const;
+
+        /**
+         * @brief Comprueba si hay plazas disponibles en una asignatura.
+         * @param info Información del cupo de la asignatura.
+         * @return true si hay plazas disponibles o el cupo es ilimitado; false en caso contrario.
+         */
+        bool hayPlaza(const InfoCupo& info) const;
+
+        /**
+         * @brief Extrae al primer estudiante de la lista de espera.
+         * @param info Información del cupo de la asignatura.
+         * @return ID del estudiante extraído, o -1 si la lista está vacía.
+         */
+        int extraerPrimeroEspera(InfoCupo& info);
+
+        /**
+         * @brief Lanza un invalid_argument en caso que la asignatura no esté registrada.
+         * @throws invalid_argument si la asignatura no está registrada.
+         */
+        void invalidNoRegistrada(const string& asignatura) const;
+
+        /**
+         * @brief Lanza un invalid_argument en caso que la asignatura ya esté registrada.
+         * @throws invalid_argument si la asignatura ya está registrada.
+         */
+        void invalidYaRegistrada(const string& asignatura) const;
+
+        /**
+         * @brief Lanza un invalid_argument en caso que el número de plazas no sea válido.
+         * @throws invalid_argument si plazas no es válido.
+         */
+        void invalidNumPlazas(int plazas) const;
+
     public:
 
         /**
@@ -177,25 +225,6 @@ class GestorCupos {
          * @post 
          */
         void listarEspera(const string& asignatura, ostream& os) const;
-
-        /**
-         * @brief Lanza un invalid_argument en caso que la asignatura no esté registrada.
-         * @throws invalid_argument si la asignatura no está registrada.
-         */
-        void invalidNoRegistrada(const string& asignatura) const;
-
-        
-        /**
-         * @brief Lanza un invalid_argument en caso que la asignatura ya esté registrada.
-         * @throws invalid_argument si la asignatura ya está registrada.
-         */
-        void invalidYaRegistrada(const string& asignatura) const;
-
-        /**
-         * @brief Lanza un invalid_argument en caso que el número de plazas no sea válido.
-         * @throws invalid_argument si plazas no es válido.
-         */
-        void invalidNumPlazas(int plazas) const;
       
 };
 
