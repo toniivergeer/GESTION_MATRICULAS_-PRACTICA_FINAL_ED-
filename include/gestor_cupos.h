@@ -68,7 +68,7 @@ class GestorCupos {
          * @pre la asignatura debe estar registrada.
          * @pre \a plazas debe ser mayor o igual que las plazas ocupadas, o -1.
          */
-        void estableceCupo(const string& asignatura, int plazas);
+        void establecerCupo(const string& asignatura, int plazas);
 
         /**
          * @brief Comprueba si una asignatura tiene alguna plaza libre.
@@ -93,29 +93,83 @@ class GestorCupos {
         /**
          * @brief Libera una plaza de la asignatura y promociona al primero de la espera.
          * @param asignatura Nombre de la asignatura.
-         * @pre la asignatura debe estar registrada y tener, como mínimo, una plaza ocupada.
-         * @post Si hay algún estudiante en espera, se elimina de la lista 
-         * y la plaza pasa directamente para dicho estudiante (ocupadas no cambia). Si no, ocupadas
-         * disminuye en 1 unidad.
+         * @pre La asignatura debe estar registrada y tener al menos una plaza ocupada.
+         * @post Si hay alguien en espera, se elimina de la lista y la plaza pasa
+         *       directamente a él (ocupadas no cambia). Si no, ocupadas disminuye en 1.
          * @return ID del estudiante promocionado, o -1 si no había nadie en espera.
-         * @throws invalid_argument si no está registrada.
-         * @throws invalid_argument si no hay plazas ocupadas en la asignatura.
+         * @throws invalid_argument si no está registrada o no hay plazas ocupadas.
          */
         int liberarPlaza(const string& asignatura);
 
         /**
          * @brief Promociona al primero de la espera si hay plaza libre.
-         * @note Se usa tras ampliar el cupo: SistemaAvanzado llama en bucle hasta que devuelva -1, 
-         * matriculando en la base a cada ID devuelto.
-         * 
+         *
+         * Se usa tras ampliar el cupo: SistemaAvanzado la llama en bucle hasta
+         * que devuelva -1, matriculando en la base a cada ID devuelto.
          * @param asignatura Nombre de la asignatura.
-         * @pre la asignatura ya debe estar registrada.
-         * @post Si había plaza y alguien esperando, sale de la lista y ocupadas aumenta en 1 unidad.
-         * @return true si el estudiante estan en la espera, false en caso contrario.
+         * @pre La asignatura debe estar registrada.
+         * @post Si había plaza y alguien esperando, sale de la lista y ocupadas
+         *       aumenta en 1.
+         * @return ID del estudiante promocionado, o -1 si no se promocionó a nadie.
          * @throws invalid_argument si la asignatura no está registrada.
          */
         int promocionar(const string& asignatura);
 
+        /**
+         * @brief Comprueba si un estudiante está en la lista de espera de una asignatura.
+         * @param id ID del estudiante.
+         * @param asignatura Nombre de la asignatura.
+         * @pre La asignatura debe estar registrada.
+         * @return true si el estudiante está en la espera, false en caso contrario.
+         * @throws invalid_argument si la asignatura no está registrada.
+         */
+        bool estaEnEspera(int id, const string& asignatura) const;
+
+        /**
+         * @brief Quita a un estudiante de la lista de espera de una asignatura.
+         * @param id ID del estudiante.
+         * @param asignatura Nombre de la asignatura.
+         * @pre La asignatura debe estar registrada.
+         * @post El estudiante deja de estar en la espera de esa asignatura.
+         * @return true si estaba en la espera, false si no.
+         * @throws invalid_argument si la asignatura no está registrada.
+         */
+        bool quitarDeEspera(int id, const string& asignatura);
+
+        /**
+         * @brief Quita a un estudiante de las listas de espera de todas las asignaturas.
+         * @param id ID del estudiante.
+         * @post El estudiante no aparece en ninguna lista de espera.
+         */
+        void quitarDeTodasLasEsperas(int id);
+
+        /**
+         * @brief Muestra la lista de espera de una asignatura, en orden de llegada.
+         * @param asignatura Nombre de la asignatura.
+         * @param os Flujo de salida.
+         * @pre La asignatura debe estar registrada.
+         * @post 
+         */
+        void listarEspera(const string& asignatura, ostream& os) const;
+
+        /**
+         * @brief Cambia el nombre de una asignatura conservando su cupo y su espera.
+         * @param antiguo Nombre actual.
+         * @param nuevo Nombre nuevo.
+         * @pre Los parámetros deben ser distintos, y antiguo debe estar registrado y nuevo no.
+         * @post La información de cupo pasa a la clave nuevo.
+         * @throws invalid_argument si no se cumplen las precondiciones.
+         */
+        void renombrarAsignatura(const string& antiguo, const string& nuevo);
+
+        /**
+         * @brief Elimina una asignatura del gestor junto con su lista de espera.
+         * @param asignatura Nombre de la asignatura.
+         * @pre La asignatura debe estar registrada.
+         * @post La asignatura y su lista de espera desaparecen.
+         * @throws invalid_argument si la asignatura no está registrada.
+         */
+        void eliminarAsignatura(const string& asignatura);
 }
 
 #endif // GESTOR_CUPOS_H
