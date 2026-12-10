@@ -34,6 +34,13 @@ class GestorCupos {
         unordered_map<string, InfoCupo> cupos; 
 
         /**
+         * @brief Coprueba si la asignatura ya esta registrada.
+         * @param asignatura Nombre de la asignatura.
+         * @return true si esta registrada, false en caso contrario.
+         * @throws invalid_argument si la asignatura no está registrada.
+         */
+        bool estaRegistrada(const string& asignatura);
+        /**
          * @brief Busca la información de cupo de una asignatura.
          * @param asignatura Nombre de la asignatura.
          * @return Referencia a la información de cupo de la asignatura.
