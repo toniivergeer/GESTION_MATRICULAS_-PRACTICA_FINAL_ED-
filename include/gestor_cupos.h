@@ -162,7 +162,7 @@ class GestorCupos {
          * @param asignatura Nombre de la asignatura.
          * @pre La asignatura debe estar registrada y tener al menos una plaza ocupada.
          * @post Si hay alguien en espera, se elimina de la lista y la plaza pasa
-         *       directamente a él (ocupadas no cambia). Si no, ocupadas disminuye en 1.
+         * directamente a él (ocupadas no cambia). Si no, ocupadas disminuye en 1.
          * @return ID del estudiante promocionado, o -1 si no había nadie en espera.
          * @throws invalid_argument si no está registrada o no hay plazas ocupadas.
          */
@@ -176,7 +176,7 @@ class GestorCupos {
          * @param asignatura Nombre de la asignatura.
          * @pre La asignatura debe estar registrada.
          * @post Si había plaza y alguien esperando, sale de la lista y ocupadas
-         *       aumenta en 1.
+         * aumenta en 1.
          * @return ID del estudiante promocionado, o -1 si no se promocionó a nadie.
          * @throws invalid_argument si la asignatura no está registrada.
          */
@@ -210,7 +210,7 @@ class GestorCupos {
          */
         bool hayPlaza(const string& asignatura) const;
 
-        
+
         /**
          * @brief Quita a un estudiante de la lista de espera de una asignatura.
          * @param id ID del estudiante.
