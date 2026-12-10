@@ -7,6 +7,7 @@
  */
 
 // g++ -std=c++17 -Wall -Wextra -pedantic -Iinclude src/asignatura.cpp src/estudiante.cpp src/gestor_cupos.cpp src/sistema_matriculas.cpp src/main.cpp -o programa.exe
+
 #include "sistema_matriculas.h"
 
 #include <cstdlib>
