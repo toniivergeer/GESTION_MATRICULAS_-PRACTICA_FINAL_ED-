@@ -49,7 +49,7 @@ class GestorCupos {
          */
         const InfoCupo& obtener(const string& asignatura) const;
 
-                /**
+        /**
          * @brief Busca un estudiante en la lista de espera y devuelve su iterador.
          * @param id ID del estudiante.
          * @param info Información del cupo de la asignatura.
@@ -64,6 +64,8 @@ class GestorCupos {
          * @return Iterador constante al estudiante si se encuentra, o al final de la lista si no está.
          */
         list<int>::const_iterator buscarEnEspera(int id, const InfoCupo& info) const;
+
+        
 
         /**
          * @brief Comprueba si hay plazas disponibles en una asignatura.
@@ -180,14 +182,7 @@ class GestorCupos {
          */
         int promocionar(const string& asignatura);
 
-        /**
-         * @brief Comprueba si una asignatura tiene alguna plaza libre.
-         * @param asignatura Nombre de la asignatura.
-         * @pre la asignatura debe estar registrada
-         * @return true si hay plaza disponible, false en caso contrario.
-         * @throws invalid_argument Si la asignatura no está registrada en el gestor de cupos.
-         */
-        bool hayPlaza(const string& asignatura) const;
+
 
         /**
          * @brief Coprueba si la asignatura ya esta registrada.
@@ -206,6 +201,16 @@ class GestorCupos {
          */
         bool estaEnEspera(int id, const string& asignatura) const;
 
+        /**
+         * @brief Comprueba si una asignatura tiene alguna plaza libre.
+         * @param asignatura Nombre de la asignatura.
+         * @pre la asignatura debe estar registrada
+         * @return true si hay plaza disponible, false en caso contrario.
+         * @throws invalid_argument Si la asignatura no está registrada en el gestor de cupos.
+         */
+        bool hayPlaza(const string& asignatura) const;
+
+        
         /**
          * @brief Quita a un estudiante de la lista de espera de una asignatura.
          * @param id ID del estudiante.
