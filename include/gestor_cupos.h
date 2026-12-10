@@ -20,7 +20,6 @@ struct InfoCupo {
 };
 
 
-
 enum class ResultadoOcupar {
     MATRICULADO,
     EN_ESPERA,
@@ -130,6 +129,12 @@ class GestorCupos {
          */
         void renombrarAsignatura(const string& antiguo, const string& nuevo);
 
+        /**
+         * @brief Vacía las matrículas y la lista de espera de una asignatura.
+         * @param nombre Nombre de la asignatura a vaciar.
+         * @throw invalid_argument si la asignatura no está registrada.
+         */
+        void vaciarAsignatura(const string& nombre);
         /**
          * @brief Modifica el número de plazas de una asignatura.
          * @param asignatura Nombre de la asignatura.

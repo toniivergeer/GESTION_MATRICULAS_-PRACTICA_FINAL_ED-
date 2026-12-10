@@ -58,6 +58,14 @@ list<int>::const_iterator GestorCupos::buscarEnEspera(int id, const InfoCupo& in
     return find(info.estudiantesEnEspera.begin(), info.estudiantesEnEspera.end(), id);
 }
 
+void GestorCupos::vaciarAsignatura(const string& nombre) {
+
+    InfoCupo& info = obtener(nombre);
+
+    info.ocupadas = 0;
+    info.estudiantesEnEspera.clear();
+}
+
 int GestorCupos::extraerPrimeroEspera(InfoCupo& info) {
     if (info.estudiantesEnEspera.empty()) {
         return -1;

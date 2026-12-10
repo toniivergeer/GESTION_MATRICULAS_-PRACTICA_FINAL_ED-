@@ -107,33 +107,83 @@ void SistemaMatriculas::altaEstudiante(int id, const string& nombre){
 
 
 
-void SistemaMatriculas::crearAsignatura(const string& nombre){
+void SistemaMatriculas::crearAsignatura(const string& nombre, int plazas){
 
     if(existeAsignatura(nombre)){
         throw invalid_argument("La asignatura ya existe");
-    }else{
-        asignaturas.insert(nombre);
-        matriculas.insert({nombre, set<int>()}); // Creamos una entrada para esa asignatura en matrículas, con un set de IDs vacío.
     }
+
+    cupos.registrarAsignatura(nombre,plazas);
+
+    asignaturas.insert(nombre);
+    matriculas.insert({nombre, set<int>()}); // Creamos una entrada para esa asignatura en matrículas, con un set de IDs vacío.
+
 }
 
 
-void SistemaMatriculas::matricularEstudiante(int id, const string& asignatura){
-    if(existeEstudiante(id) && existeAsignatura(asignatura)){
-        matriculas.at(asignatura).insert(id);
-    } else{
+ResultadoMatricula SistemaMatriculas::matricularEstudiante(int id, const string& asignatura){
+    if(!existeEstudiante(id) || !existeAsignatura(asignatura)){
         throw invalid_argument("El estudiante o la asignatura no existen");
+        
     }
+    
+    if(existeMatricula(id, asignatura)){ //si ya existe la matrícula, ya salimos directamente.
+        return ResultadoMatricula::YA_MATRICULADO;
+    }
+
+    ResultadoOcupar resultado = cupos.intentarOcupar(id, asignatura);
+    
+
+    switch(resultado){
+        case ResultadoOcupar::MATRICULADO:
+            matriculas.at(asignatura).insert(id);
+            return ResultadoMatricula::MATRICULADO;
+            break;
+
+        case ResultadoOcupar::EN_ESPERA:
+            return ResultadoMatricula::EN_ESPERA;
+            break;
+        
+        case ResultadoOcupar::YA_EN_ESPERA:
+            return ResultadoMatricula::YA_EN_ESPERA;
+            break;
+
+        default:
+            throw invalid_argument("ERROR. Resultado de Ocupacion no valido.");
+            break;
+    }
+
+
 }
 
 
 
 void SistemaMatriculas::desmatricularEstudiante(int id, const string& asignatura){
-    if(existeEstudiante(id) && existeAsignatura(asignatura)){
-        matriculas.at(asignatura).erase(id);
-    } else{
+    if(!existeEstudiante(id) || !existeAsignatura(asignatura)){
         throw invalid_argument("El estudiante o la asignatura no existen");
     }
+
+    auto& lista = matriculas.at(asignatura);
+    auto it = lista.find(id);
+
+    // Comprobamos si está matriculado (entonces liberamos su plaza).
+    if(it != lista.end()){
+        // liberarPlaza devuelve el ID del primer estudiante en espera (si hay).
+        int promocionado = cupos.liberarPlaza(asignatura);
+        // quitamos al estudiante que se marcha de matriculas.
+        lista.erase(it);
+
+        // si ya estaba esperando alguien, ocupa la plaza que se ha liberado.
+        if(promocionado != -1){
+            lista.insert(promocionado);
+        }
+    }
+    // si no está matriculado, lo intentamos quitar de la lista de espera.
+    else{
+        cupos.quitarDeEspera(id, asignatura);
+    }
+
+
 }
 
 
@@ -157,14 +207,16 @@ void SistemaMatriculas::bajaEstudiante(int id){
 
 void SistemaMatriculas::eliminarAsignatura(const string& nombre){
     
-    if(existeAsignatura(nombre)){
-        // Eliminamos todas las matrículas de esa asignatura y luego eliminamos la asignatura del sistema
-        borrarMatriculasAsignatura(nombre); 
-        asignaturas.erase(nombre);
-        
-    } else{
+    if(!existeAsignatura(nombre)){
         throw invalid_argument("La asignatura no existe");
     }
+    // Eliminamos todas las matrículas de esa asignatura y luego eliminamos la asignatura del sistema
+    borrarMatriculasAsignatura(nombre);
+    
+    cupos.eliminarAsignatura(nombre);   // eliminamos la asignatura de gestor_cupos.
+    asignaturas.erase(nombre);          // eliminamos la asignatura de asignaturas.
+    matriculas.erase(nombre);           // eliminamos la asignatura de matriculas.
+    
 }
 
 
@@ -174,8 +226,8 @@ void SistemaMatriculas::borrarMatriculasEstudiante(int id){
         throw invalid_argument("El estudiante no existe");
     }
 
-    for(auto& pair : matriculas){
-        desmatricularEstudiante(id, pair.first);
+    for(const auto& par : matriculas){
+        desmatricularEstudiante(id, par.first);
     }
 }
 
@@ -185,7 +237,8 @@ void SistemaMatriculas::borrarMatriculasAsignatura(const string& nombre){
     if(!existeAsignatura(nombre)){
         throw invalid_argument("La asignatura no existe");
     }
-    matriculas.erase(nombre);
+    matriculas.at(nombre).clear();
+    cupos.vaciarAsignatura(nombre);
 }
 
 
@@ -204,11 +257,11 @@ void SistemaMatriculas::modificarAsignatura(const string& nombre, const string& 
     
     // Comprobamos previamente que exista la asignatura a modificar.
     if(!existeAsignatura(nombre)){
-        throw invalid_argument("La asignatura no existe");
+        throw invalid_argument("La asignatura original no existe");
     }
     
     if(nombre == nuevoNombre){
-        throw invalid_argument("El nombre de la asignatura no puede ser el mismo");
+        throw invalid_argument("El nombre de la asignatura original y el nuevo no pueden ser el mismo");
     }
     // Comprobamos que la nueva asignatura no exista ya en el sistema.
     if(existeAsignatura(nuevoNombre)){
@@ -216,20 +269,18 @@ void SistemaMatriculas::modificarAsignatura(const string& nombre, const string& 
     }
 
 
-    // 1. Obtener el conjunto de IDs de estudiantes matriculados en la asignatura antigua
-    set<int> estudiantesDeAsignatura = matriculas.at(nombre);
+    // Renombramos la asignatura en GestorCupos.
+    cupos.renombrarAsignatura(nombre, nuevoNombre);
 
-    // 2. Eliminar la asignatura con el nombre antiguo y crear la nueva
-    eliminarAsignatura(nombre);
-    crearAsignatura(nuevoNombre);
+    // Eliminamos el antiguo y creamos el nuevo.
+    asignaturas.erase(nombre);
+    asignaturas.insert(nuevoNombre);
 
-    // 3. Matriculamos a los estudiantes en la nueva asignatura
-    for(int id : estudiantesDeAsignatura){
-        matricularEstudiante(id, nuevoNombre);
-    }
+    //Movemos las matrículas al nuevo.
+    matriculas.insert({nuevoNombre, matriculas.at(nombre)});
+    matriculas.erase(nombre);
+
 }
-
-
 
 
 int SistemaMatriculas::numeroDeEstudiantes() const{
@@ -242,6 +293,17 @@ int SistemaMatriculas::numeroDeAsignaturas() const{
     return asignaturas.size();
 }
 
+void SistemaMatriculas::establecerCupo(const string& nombre, int plazas){
+
+    cupos.establecerCupo(nombre, plazas);
+
+    int id = cupos.promocionar(nombre);
+
+    while(id != -1){
+        matriculas.at(nombre).insert(id);
+        id = cupos.promocionar(nombre);
+    }
+}
 
 void SistemaMatriculas::listarEstudiantes(ostream& os) const{
     
@@ -280,6 +342,11 @@ void SistemaMatriculas::listarEstudiantesPorAsignatura(const string& asignatura,
         }
     }
 
+}
+
+void SistemaMatriculas::listarEspera(const string& nombre, ostream& os) const{
+
+    cupos.listarEspera(nombre, os);
 }
 
 

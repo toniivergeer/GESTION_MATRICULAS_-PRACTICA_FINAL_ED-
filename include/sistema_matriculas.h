@@ -5,6 +5,7 @@
 
 #include "estudiante.h"
 #include "asignatura.h"
+#include "gestor_cupos.h"
 
 #include <map>
 #include <set>
@@ -12,6 +13,15 @@
 
 using namespace std;
 
+/**
+ * @brief Resultado de intentar matricular a un estudiante en una asignatura.
+ */
+enum class ResultadoMatricula{
+    MATRICULADO,        // Se ha matriculado (hay plaza).
+    YA_MATRICULADO,     // Ya estaba matriculado.
+    EN_ESPERA,          // La asignatura está llena (el estudiante pasa a la lista de espera).
+    YA_EN_ESPERA        // El estudiante ya estaba en la lista de espera.
+};
 /* =========================
  Sistema de Matrículas
  ========================= */
@@ -24,6 +34,7 @@ class SistemaMatriculas {
         map<int, Estudiante> estudiantes; // ID -> Estudiante
         set<string> asignaturas; // Asignaturas únicas
         map<string, set<int>> matriculas; // Asignatura -> IDs estudiantes
+        GestorCupos cupos;
     public:
 
         /* ----- Consultas ----- */
@@ -95,10 +106,11 @@ class SistemaMatriculas {
         /**
          * @brief Añade una nueva asignatura al sistema.
          * @param nombre El nombre de la asignatura a añadir.
+         * @param plazas Número de plazas máximo en la que estudiantes pueden matricularse.
          * @pre La asignatura con el nombre \a nombre no debe existir en el sistema.
          * @post Se creará una nueva asignatura con el nombre proporcionado.
          */
-        void crearAsignatura(const string& nombre);
+        void crearAsignatura(const string& nombre, int plazas = -1);
     
         /**
          * @brief Matricula un estudiante en una asignatura.
@@ -107,8 +119,9 @@ class SistemaMatriculas {
          * @pre El estudiante con el ID \a id debe existir en el sistema.
          * @pre La asignatura con el nombre \a asignatura debe existir en el sistema
          * @post El estudiante con el ID \a id será matriculado en la asignatura \a asignatura.
+         * @return Estado de la matrícula (variable de ResultadoMatricula).
          */
-        void matricularEstudiante(int id, const string& asignatura);
+        ResultadoMatricula matricularEstudiante(int id, const string& asignatura);
     
         /**
          * @brief Desmatricula un estudiante de una asignatura.
@@ -185,6 +198,17 @@ class SistemaMatriculas {
         int numeroDeAsignaturas() const;
 
         /**
+         * @brief Modifica el número de plazas de una asignatura.
+         * @param nombre Nombre de la asignatura.
+         * @param plazas Número de plazas nuevo (-1 = ilimitadas)
+         * @pre La asignatura debe existir.
+         * @pre El nuevo cupo debe ser -1 o mayot que las plazas ocupadas.
+         * @post Se actualiza el cupo y los estudiantes que estaban como promocionados, pasan a matriculados.
+         * @throw invalid_argument si la asignatura no existe, o el cupo no es válido.
+         * @note Delega la mayor parte de la funcionalidad al método establecerCupo() de gestor_cupos.
+         */
+        void establecerCupo(const string& nombre, int plazas);
+        /**
          * @brief Lista todos los estudiantes en el sistema.
          * @param os El flujo de salida donde se mostrará la información de los estudiantes.
          * @post Se mostrará en la salida la información de todos los estudiantes.
@@ -205,6 +229,16 @@ class SistemaMatriculas {
          * @post Se mostrará en la salida la información de todos los estudiantes matriculados en \a asignatura.
          */
         void listarEstudiantesPorAsignatura(const string& asignatura, ostream& os) const;
+
+        /**
+         * @brief Muestra la lista de espera de una asignatura.
+         * @param nombre Nombre de la asignatura.
+         * @param os Flujo de salida.
+         * @pre La asignaura DEBE existir.
+         * @throw invalid_argument si la asignatura no existe.
+         * @note Delega la mayor parte de la funcionalidad al método listarEspera() de gestor_cupos.
+         */
+        void listarEspera(const string& nombre, ostream& os) const;
 
         
 };
