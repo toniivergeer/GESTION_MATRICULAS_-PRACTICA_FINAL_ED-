@@ -21,7 +21,7 @@ struct InfoCupo {
 
 
 
-enum classs ResultadoOcupar {
+enum class ResultadoOcupar {
     MATRICULADO,
     EN_ESPERA,
     YA_EN_ESPERA
@@ -34,19 +34,12 @@ class GestorCupos {
         unordered_map<string, InfoCupo> cupos; 
 
         /**
-         * @brief Coprueba si la asignatura ya esta registrada.
-         * @param asignatura Nombre de la asignatura.
-         * @return true si esta registrada, false en caso contrario.
-         * @throws invalid_argument si la asignatura no está registrada.
-         */
-        bool estaRegistrada(const string& asignatura);
-        /**
          * @brief Busca la información de cupo de una asignatura.
          * @param asignatura Nombre de la asignatura.
          * @return Referencia a la información de cupo de la asignatura.
          * @throws invalid_argument Si la asignatura no está registrada en el gestor de cupos.
          */
-        infoCupo& obtener(const string& asignatura);
+        InfoCupo& obtener(const string& asignatura);
 
         /**
          * @brief Versión constante de obtener().
@@ -54,7 +47,7 @@ class GestorCupos {
          * @return Referencia constante a la información de cupo de la asignatura.
          * @throws invalid_argument Si la asignatura no está registrada en el gestor de cupos.
          */
-        const infoCupo& obtener(const string& asignatura) const;
+        const InfoCupo& obtener(const string& asignatura) const;
 
     public:
 
@@ -69,6 +62,25 @@ class GestorCupos {
         void registrarAsignatura(const string& asignatura, int plazas = -1);
 
         /**
+         * @brief Elimina una asignatura del gestor junto con su lista de espera.
+         * @param asignatura Nombre de la asignatura.
+         * @pre La asignatura debe estar registrada.
+         * @post La asignatura y su lista de espera desaparecen.
+         * @throws invalid_argument si la asignatura no está registrada.
+         */
+        void eliminarAsignatura(const string& asignatura);
+
+        /**
+         * @brief Cambia el nombre de una asignatura conservando su cupo y su espera.
+         * @param antiguo Nombre actual.
+         * @param nuevo Nombre nuevo.
+         * @pre Los parámetros deben ser distintos, y antiguo debe estar registrado y nuevo no.
+         * @post La información de cupo pasa a la clave nuevo.
+         * @throws invalid_argument si no se cumplen las precondiciones.
+         */
+        void renombrarAsignatura(const string& antiguo, const string& nuevo);
+
+        /**
          * @brief Modifica el número de plazas de una asignatura.
          * @param asignatura Nombre de la asignatura.
          * @param plazas Nuevo número de plazas  (-1 = ilimitadas).
@@ -78,13 +90,11 @@ class GestorCupos {
         void establecerCupo(const string& asignatura, int plazas);
 
         /**
-         * @brief Comprueba si una asignatura tiene alguna plaza libre.
-         * @param asignatura Nombre de la asignatura.
-         * @pre la asignatura debe estar registrada
-         * @return true si hay plaza disponible, false en caso contrario.
-         * @throws invalid_argument Si la asignatura no está registrada en el gestor de cupos.
+         * @brief Quita a un estudiante de las listas de espera de todas las asignaturas.
+         * @param id ID del estudiante.
+         * @post El estudiante no aparece en ninguna lista de espera.
          */
-        bool hayPlaza(const string& asignatura) const;
+        void quitarDeTodasLasEsperas(int id);
 
         /**
          * @brief Intenta ocupar una plaza para un estudiante.
@@ -123,6 +133,22 @@ class GestorCupos {
         int promocionar(const string& asignatura);
 
         /**
+         * @brief Comprueba si una asignatura tiene alguna plaza libre.
+         * @param asignatura Nombre de la asignatura.
+         * @pre la asignatura debe estar registrada
+         * @return true si hay plaza disponible, false en caso contrario.
+         * @throws invalid_argument Si la asignatura no está registrada en el gestor de cupos.
+         */
+        bool hayPlaza(const string& asignatura) const;
+
+        /**
+         * @brief Coprueba si la asignatura ya esta registrada.
+         * @param asignatura Nombre de la asignatura.
+         * @return true si esta registrada, false en caso contrario.
+         */
+        bool estaRegistrada(const string& asignatura) const;
+
+        /**
          * @brief Comprueba si un estudiante está en la lista de espera de una asignatura.
          * @param id ID del estudiante.
          * @param asignatura Nombre de la asignatura.
@@ -144,13 +170,6 @@ class GestorCupos {
         bool quitarDeEspera(int id, const string& asignatura);
 
         /**
-         * @brief Quita a un estudiante de las listas de espera de todas las asignaturas.
-         * @param id ID del estudiante.
-         * @post El estudiante no aparece en ninguna lista de espera.
-         */
-        void quitarDeTodasLasEsperas(int id);
-
-        /**
          * @brief Muestra la lista de espera de una asignatura, en orden de llegada.
          * @param asignatura Nombre de la asignatura.
          * @param os Flujo de salida.
@@ -160,23 +179,24 @@ class GestorCupos {
         void listarEspera(const string& asignatura, ostream& os) const;
 
         /**
-         * @brief Cambia el nombre de una asignatura conservando su cupo y su espera.
-         * @param antiguo Nombre actual.
-         * @param nuevo Nombre nuevo.
-         * @pre Los parámetros deben ser distintos, y antiguo debe estar registrado y nuevo no.
-         * @post La información de cupo pasa a la clave nuevo.
-         * @throws invalid_argument si no se cumplen las precondiciones.
-         */
-        void renombrarAsignatura(const string& antiguo, const string& nuevo);
-
-        /**
-         * @brief Elimina una asignatura del gestor junto con su lista de espera.
-         * @param asignatura Nombre de la asignatura.
-         * @pre La asignatura debe estar registrada.
-         * @post La asignatura y su lista de espera desaparecen.
+         * @brief Lanza un invalid_argument en caso que la asignatura no esté registrada.
          * @throws invalid_argument si la asignatura no está registrada.
          */
-        void eliminarAsignatura(const string& asignatura);
-}
+        void invalidNoRegistrada(const string& asignatura) const;
+
+        
+        /**
+         * @brief Lanza un invalid_argument en caso que la asignatura ya esté registrada.
+         * @throws invalid_argument si la asignatura ya está registrada.
+         */
+        void invalidYaRegistrada(const string& asignatura) const;
+
+        /**
+         * @brief Lanza un invalid_argument en caso que el número de plazas no sea válido.
+         * @throws invalid_argument si plazas no es válido.
+         */
+        void invalidNumPlazas(int plazas) const
+      
+};
 
 #endif // GESTOR_CUPOS_H
