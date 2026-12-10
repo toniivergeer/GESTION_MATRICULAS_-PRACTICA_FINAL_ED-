@@ -59,7 +59,9 @@ void GestorCupos::registrarAsignatura(const string& asignatura, int plazas){
 void GestorCupos::establecerCupo(const string& asignatura, int plazas){
     InfoCupo& info = obtener(asignatura);
 
-    if(invalidNumPlazas(plazas) || plazas != -1 && plazas < info.ocupadas){
+    invalidNumPlazas(plazas);
+
+    if(plazas != -1 && plazas < info.ocupadas){
         throw invalid_argument("El cupo no es valido.");
     }
 
@@ -79,12 +81,11 @@ bool GestorCupos::hayPlaza(const string& asignatura) const{
 ResultadoOcupar GestorCupos::intentarOcupar(int id, const string& asignatura) {
     InfoCupo& info = obtener(asignatura);
 
-    if (find(info.estudiantesEnEspera.begin(),
-             info.estudiantesEnEspera.end(), id) != info.estudiantesEnEspera.end()) {
+    if (estaEnEspera(id, asignatura)) {
         return ResultadoOcupar::YA_EN_ESPERA;
     }
 
-    if (info.plazas == -1 || info.ocupadas < info.plazas) {
+    if (hayPlaza(info.plazas)) {
         info.ocupadas++;
         return ResultadoOcupar::MATRICULADO;
     }

@@ -195,7 +195,7 @@ class GestorCupos {
          * @brief Lanza un invalid_argument en caso que el número de plazas no sea válido.
          * @throws invalid_argument si plazas no es válido.
          */
-        void invalidNumPlazas(int plazas) const
+        void invalidNumPlazas(int plazas) const;
       
 };
 
