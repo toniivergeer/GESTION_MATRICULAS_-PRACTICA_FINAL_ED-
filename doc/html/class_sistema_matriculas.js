@@ -1,0 +1,27 @@
+var class_sistema_matriculas =
+[
+    [ "altaEstudiante", "class_sistema_matriculas.html#af76373da81bbc14edc79011d2bb13572", null ],
+    [ "bajaEstudiante", "class_sistema_matriculas.html#acbf815708638cce79095505a747256ea", null ],
+    [ "borrarMatriculasAsignatura", "class_sistema_matriculas.html#a563177b517699408bfc441309ba884b1", null ],
+    [ "borrarMatriculasEstudiante", "class_sistema_matriculas.html#a3ffcdf874bb3101eba2a8046c7630ce2", null ],
+    [ "crearAsignatura", "class_sistema_matriculas.html#a2a0cc64150b4a52cc37d389e7f2c765a", null ],
+    [ "desmatricularEstudiante", "class_sistema_matriculas.html#a8814d1eda94e556019d26e62f11bee4b", null ],
+    [ "eliminarAsignatura", "class_sistema_matriculas.html#a789a719b47390bc0e1d433dae1f7d6a3", null ],
+    [ "establecerCupo", "class_sistema_matriculas.html#ad596c35236e3337b635c7d0778b18fbb", null ],
+    [ "existeAsignatura", "class_sistema_matriculas.html#ac11d5a3872583714192122c00844a199", null ],
+    [ "existeEstudiante", "class_sistema_matriculas.html#a2c131319beda52c1678afac32d03349f", null ],
+    [ "existeMatricula", "class_sistema_matriculas.html#a8e89b6c9ed8ffad8181dbabf004c7e2a", null ],
+    [ "getAsignatura", "class_sistema_matriculas.html#a5d5332f3f8714a5e7030912053df36ff", null ],
+    [ "getAsignaturasPorEstudiante", "class_sistema_matriculas.html#afeddc195d21c08bdde81dd46763f53c8", null ],
+    [ "getEstudiante", "class_sistema_matriculas.html#a6297c34669309537c5d53244a543931e", null ],
+    [ "getEstudiantesPorAsignatura", "class_sistema_matriculas.html#a096ff24e16861ed9a3abe5c4dc516e76", null ],
+    [ "listarAsignaturas", "class_sistema_matriculas.html#a2b29e6bcfd5c64840640952c0727426f", null ],
+    [ "listarEspera", "class_sistema_matriculas.html#a8e39ca12489925e8512a208eb87f57f7", null ],
+    [ "listarEstudiantes", "class_sistema_matriculas.html#afa565500d40ede3c811a77b0e2bfffb4", null ],
+    [ "listarEstudiantesPorAsignatura", "class_sistema_matriculas.html#a344e388fab6f46e8b18322d56cf8effd", null ],
+    [ "matricularEstudiante", "class_sistema_matriculas.html#a9bada0cc25465c22ff617a2cd479eab1", null ],
+    [ "modificarAsignatura", "class_sistema_matriculas.html#a6f4e9af86af566210fe7990757725ded", null ],
+    [ "modificarEstudiante", "class_sistema_matriculas.html#a942d4bc74d8f0c4681ace6eb397abd7a", null ],
+    [ "numeroDeAsignaturas", "class_sistema_matriculas.html#a2bb6bb561c9b1175e6dbd6ee07eab583", null ],
+    [ "numeroDeEstudiantes", "class_sistema_matriculas.html#a4979ba97e66819382c86d1603c2cbc6e", null ]
+];
