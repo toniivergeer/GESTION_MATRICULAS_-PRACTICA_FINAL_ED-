@@ -9,9 +9,9 @@
 
 #include "sistema_matriculas.h"
 
-#include <cstdlib>
-#include <fstream>
-#include <iostream>
+#include <cstdlib> // para exit() y atoi()
+#include <fstream> // lectura de archivos
+#include <iostream> // permite cin y cout
 #include <set>
 #include <string>
 
@@ -35,18 +35,21 @@ int leerEntero(const string& mensaje, int minimo){
         cout << mensaje;
         cin >> valor;
 
-        if(cin.eof()){ // fin de entrada: salimos para no quedarnos en un bucle infinito
+        if(cin.eof()){ // cin.eof comprueba si se ha terminado la entrada (si ocurre, salimos del programa)
             cout << "\nEntrada cerrada. Saliendo...\n";
             exit(0);
         }
 
         if(cin.fail()){ // se escribió algo que no es un número
             cout << "ERROR. Debes introducir un numero entero.\n";
-            cin.clear();
-        }else if(cin.peek() != '\n'){ // por ejemplo "3x"
+            cin.clear(); // limpia el estado de error de cin para que permita nuevas lecturas.
+
+        }else if(cin.peek() != '\n'){ // comprueba que no hay caracteres que sobren. Por ejemplo "3x"
             cout << "ERROR. Debes introducir un numero entero.\n";
-        }else if(valor < minimo){
+
+        }else if(valor < minimo){ 
             cout << "ERROR. El valor debe ser mayor o igual que " << minimo << ".\n";
+
         }else{
             valido = true;
         }
@@ -67,7 +70,7 @@ string leerTexto(const string& mensaje){
 
     do{
         cout << mensaje;
-        getline(cin, texto);
+        getline(cin, texto); // leemos la línea completa, incluso los espacios.
 
         if(cin.eof()){
             cout << "\nEntrada cerrada. Saliendo...\n";
@@ -112,7 +115,7 @@ string textoResultado(ResultadoMatricula r){
  * @brief Comprueba que existan el estudiante y la asignatura, y muestra el error si no.
  * @return true si existen los dos.
  */
-bool existenAmbos(const SistemaMatriculas& sistema, int id, const string& asignatura){
+bool existenAmbos(const SistemaMatriculas& sistema, int id, const string& asignatura){ 
     bool ok = true;
 
     if(!sistema.existeEstudiante(id)){
