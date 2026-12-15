@@ -141,7 +141,7 @@ ocupadas con el de matriculados.
 
 	Operacion                                   	Coste
     	------------------------------------------  	------------------------------
-    	Insertar/buscar/borrar en set o map     	O(log n)  (árbol equilibrado)
+    	Insertar/buscar/borrar en set o map     	    O(log n)  (árbol equilibrado)
     	Recorrer un set/map ordenado                	O(n)
     	Buscar/insertar en unordered_map            	O(1) en media, O(n) peor caso
     	list: insertar al final / sacar el primero  	O(1)
